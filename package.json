@@ -1,0 +1,29 @@
+{
+  "name": "inventario-activos-tecnologicos",
+  "version": "1.0.0",
+  "description": "Sistema de Control de Inventario de Activos Tecnológicos",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emarincr/proyecto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/emarincr/proyecto/issues"
+  },
+  "homepage": "https://github.com/emarincr/proyecto#readme",
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "method-override": "^3.0.0",
+    "sqlite3": "^6.0.1"
+  }
+}

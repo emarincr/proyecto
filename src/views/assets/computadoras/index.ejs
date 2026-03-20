@@ -1,0 +1,69 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>&#128187; Computadoras</h1>
+    <p class="subtitle">Gestión de equipos de cómputo</p>
+  </div>
+  <a href="/computadoras/nueva" class="btn btn-primary">+ Nueva Computadora</a>
+</div>
+
+<% if (req.query && req.query.success) { %>
+  <div class="alert alert-success"><%= req.query.success %></div>
+<% } %>
+
+<div class="search-bar">
+  <form method="GET" action="/computadoras">
+    <input type="text" name="q" placeholder="Buscar por código, marca, modelo, asignado, ubicación..." value="<%= searchQuery %>" class="search-input">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+    <% if (searchQuery) { %><a href="/computadoras" class="btn btn-ghost">Limpiar</a><% } %>
+  </form>
+</div>
+
+<% if (computadoras.length === 0) { %>
+  <div class="empty-state">
+    <p>No se encontraron computadoras<% if (searchQuery) { %> para "<%= searchQuery %>"<% } %>.</p>
+    <a href="/computadoras/nueva" class="btn btn-primary">Registrar primera computadora</a>
+  </div>
+<% } else { %>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Marca / Modelo</th>
+          <th>Procesador</th>
+          <th>RAM</th>
+          <th>S.O.</th>
+          <th>Estado</th>
+          <th>Asignado a</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% computadoras.forEach(c => { %>
+        <tr>
+          <td><strong><%= c.codigo_activo %></strong></td>
+          <td><%= c.marca %> <%= c.modelo %></td>
+          <td><%= c.procesador || '-' %></td>
+          <td><%= c.ram || '-' %></td>
+          <td><%= c.sistema_operativo || '-' %></td>
+          <td><span class="estado-badge estado-<%= c.estado %>"><%= c.estado.replace('_', ' ') %></span></td>
+          <td><%= c.asignado_a || '-' %></td>
+          <td><%= c.ubicacion || '-' %></td>
+          <td class="actions">
+            <a href="/computadoras/<%= c.id %>" class="btn btn-ghost btn-xs">Ver</a>
+            <a href="/computadoras/<%= c.id %>/editar" class="btn btn-secondary btn-xs">Editar</a>
+            <form method="POST" action="/computadoras/<%= c.id %>?_method=DELETE" class="inline-form" onsubmit="return confirm('¿Eliminar esta computadora?')">
+              <button type="submit" class="btn btn-danger btn-xs">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../../partials/footer') %>

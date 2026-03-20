@@ -1,0 +1,69 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>&#128444; Monitores</h1>
+    <p class="subtitle">Gestión de pantallas y monitores</p>
+  </div>
+  <a href="/monitores/nuevo" class="btn btn-primary">+ Nuevo Monitor</a>
+</div>
+
+<% if (req.query && req.query.success) { %>
+  <div class="alert alert-success"><%= req.query.success %></div>
+<% } %>
+
+<div class="search-bar">
+  <form method="GET" action="/monitores">
+    <input type="text" name="q" placeholder="Buscar por código, marca, modelo, asignado, ubicación..." value="<%= searchQuery %>" class="search-input">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+    <% if (searchQuery) { %><a href="/monitores" class="btn btn-ghost">Limpiar</a><% } %>
+  </form>
+</div>
+
+<% if (monitores.length === 0) { %>
+  <div class="empty-state">
+    <p>No se encontraron monitores<% if (searchQuery) { %> para "<%= searchQuery %>"<% } %>.</p>
+    <a href="/monitores/nuevo" class="btn btn-primary">Registrar primer monitor</a>
+  </div>
+<% } else { %>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Marca / Modelo</th>
+          <th>Tamaño</th>
+          <th>Resolución</th>
+          <th>Panel</th>
+          <th>Estado</th>
+          <th>Asignado a</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% monitores.forEach(m => { %>
+        <tr>
+          <td><strong><%= m.codigo_activo %></strong></td>
+          <td><%= m.marca %> <%= m.modelo %></td>
+          <td><%= m.tamano_pantalla || '-' %></td>
+          <td><%= m.resolucion || '-' %></td>
+          <td><%= m.tipo_panel || '-' %></td>
+          <td><span class="estado-badge estado-<%= m.estado %>"><%= m.estado.replace('_', ' ') %></span></td>
+          <td><%= m.asignado_a || '-' %></td>
+          <td><%= m.ubicacion || '-' %></td>
+          <td class="actions">
+            <a href="/monitores/<%= m.id %>" class="btn btn-ghost btn-xs">Ver</a>
+            <a href="/monitores/<%= m.id %>/editar" class="btn btn-secondary btn-xs">Editar</a>
+            <form method="POST" action="/monitores/<%= m.id %>?_method=DELETE" class="inline-form" onsubmit="return confirm('¿Eliminar este monitor?')">
+              <button type="submit" class="btn btn-danger btn-xs">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../../partials/footer') %>

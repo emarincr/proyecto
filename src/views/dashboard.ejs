@@ -1,0 +1,102 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p class="subtitle">Resumen del inventario de activos tecnológicos</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card stat-total">
+    <div class="stat-icon">&#128190;</div>
+    <div class="stat-info">
+      <span class="stat-number"><%= totalActivos %></span>
+      <span class="stat-label">Total de Activos</span>
+    </div>
+  </div>
+</div>
+
+<div class="cards-grid">
+
+  <!-- Computadoras -->
+  <div class="asset-card">
+    <div class="asset-card-header bg-blue">
+      <span class="asset-icon">&#128187;</span>
+      <h2>Computadoras</h2>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-stat">
+        <span class="badge badge-total">Total: <%= stats.computadoras.total %></span>
+        <span class="badge badge-active">Activas: <%= stats.computadoras.activos %></span>
+        <span class="badge badge-maint">Mant.: <%= stats.computadoras.mantenimiento %></span>
+        <span class="badge badge-inactive">Inactivas: <%= stats.computadoras.inactivos %></span>
+      </div>
+    </div>
+    <div class="asset-card-footer">
+      <a href="/computadoras" class="btn btn-secondary btn-sm">Ver todas</a>
+      <a href="/computadoras/nueva" class="btn btn-primary btn-sm">+ Agregar</a>
+    </div>
+  </div>
+
+  <!-- Monitores -->
+  <div class="asset-card">
+    <div class="asset-card-header bg-teal">
+      <span class="asset-icon">&#128444;</span>
+      <h2>Monitores</h2>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-stat">
+        <span class="badge badge-total">Total: <%= stats.monitores.total %></span>
+        <span class="badge badge-active">Activos: <%= stats.monitores.activos %></span>
+        <span class="badge badge-maint">Mant.: <%= stats.monitores.mantenimiento %></span>
+        <span class="badge badge-inactive">Inactivos: <%= stats.monitores.inactivos %></span>
+      </div>
+    </div>
+    <div class="asset-card-footer">
+      <a href="/monitores" class="btn btn-secondary btn-sm">Ver todos</a>
+      <a href="/monitores/nuevo" class="btn btn-primary btn-sm">+ Agregar</a>
+    </div>
+  </div>
+
+  <!-- Teclados y Mouse -->
+  <div class="asset-card">
+    <div class="asset-card-header bg-purple">
+      <span class="asset-icon">&#9000;</span>
+      <h2>Teclados / Mouse</h2>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-stat">
+        <span class="badge badge-total">Total: <%= stats.teclados.total %></span>
+        <span class="badge badge-active">Activos: <%= stats.teclados.activos %></span>
+        <span class="badge badge-maint">Mant.: <%= stats.teclados.mantenimiento %></span>
+        <span class="badge badge-inactive">Inactivos: <%= stats.teclados.inactivos %></span>
+      </div>
+    </div>
+    <div class="asset-card-footer">
+      <a href="/teclados" class="btn btn-secondary btn-sm">Ver todos</a>
+      <a href="/teclados/nuevo" class="btn btn-primary btn-sm">+ Agregar</a>
+    </div>
+  </div>
+
+  <!-- Proyectores -->
+  <div class="asset-card">
+    <div class="asset-card-header bg-orange">
+      <span class="asset-icon">&#127909;</span>
+      <h2>Proyectores</h2>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-stat">
+        <span class="badge badge-total">Total: <%= stats.proyectores.total %></span>
+        <span class="badge badge-active">Activos: <%= stats.proyectores.activos %></span>
+        <span class="badge badge-maint">Mant.: <%= stats.proyectores.mantenimiento %></span>
+        <span class="badge badge-inactive">Inactivos: <%= stats.proyectores.inactivos %></span>
+      </div>
+    </div>
+    <div class="asset-card-footer">
+      <a href="/proyectores" class="btn btn-secondary btn-sm">Ver todos</a>
+      <a href="/proyectores/nuevo" class="btn btn-primary btn-sm">+ Agregar</a>
+    </div>
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>

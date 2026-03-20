@@ -1,0 +1,101 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <p class="subtitle"><a href="/monitores">&#8592; Volver a Monitores</a></p>
+  </div>
+</div>
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-error">
+    <ul><% errors.forEach(e => { %><li><%= e.msg %></li><% }) %></ul>
+  </div>
+<% } %>
+
+<div class="form-card">
+  <form method="POST" action="<%= action %>">
+
+    <div class="form-section">
+      <h3>Identificación</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="codigo_activo">Código de Activo *</label>
+          <input type="text" id="codigo_activo" name="codigo_activo" value="<%= monitor.codigo_activo || '' %>" required placeholder="Ej: MON-001">
+        </div>
+        <div class="form-group">
+          <label for="numero_serie">Número de Serie</label>
+          <input type="text" id="numero_serie" name="numero_serie" value="<%= monitor.numero_serie || '' %>">
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado *</label>
+          <select id="estado" name="estado" required>
+            <option value="activo" <%= (monitor.estado || 'activo') === 'activo' ? 'selected' : '' %>>Activo</option>
+            <option value="inactivo" <%= monitor.estado === 'inactivo' ? 'selected' : '' %>>Inactivo</option>
+            <option value="mantenimiento" <%= monitor.estado === 'mantenimiento' ? 'selected' : '' %>>Mantenimiento</option>
+            <option value="dado_de_baja" <%= monitor.estado === 'dado_de_baja' ? 'selected' : '' %>>Dado de Baja</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Especificaciones del Monitor</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="marca">Marca *</label>
+          <input type="text" id="marca" name="marca" value="<%= monitor.marca || '' %>" required placeholder="Ej: LG, Samsung, Dell">
+        </div>
+        <div class="form-group">
+          <label for="modelo">Modelo *</label>
+          <input type="text" id="modelo" name="modelo" value="<%= monitor.modelo || '' %>" required placeholder="Ej: UltraSharp U2722D">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tamano_pantalla">Tamaño de Pantalla</label>
+          <input type="text" id="tamano_pantalla" name="tamano_pantalla" value="<%= monitor.tamano_pantalla || '' %>" placeholder='Ej: 27"'>
+        </div>
+        <div class="form-group">
+          <label for="resolucion">Resolución</label>
+          <input type="text" id="resolucion" name="resolucion" value="<%= monitor.resolucion || '' %>" placeholder="Ej: 2560x1440 QHD">
+        </div>
+        <div class="form-group">
+          <label for="tipo_panel">Tipo de Panel</label>
+          <input type="text" id="tipo_panel" name="tipo_panel" value="<%= monitor.tipo_panel || '' %>" placeholder="Ej: IPS, VA, TN">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fecha_adquisicion">Fecha de Adquisición</label>
+          <input type="date" id="fecha_adquisicion" name="fecha_adquisicion" value="<%= monitor.fecha_adquisicion || '' %>">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Asignación y Ubicación</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="asignado_a">Asignado a</label>
+          <input type="text" id="asignado_a" name="asignado_a" value="<%= monitor.asignado_a || '' %>" placeholder="Nombre del empleado">
+        </div>
+        <div class="form-group">
+          <label for="ubicacion">Ubicación</label>
+          <input type="text" id="ubicacion" name="ubicacion" value="<%= monitor.ubicacion || '' %>" placeholder="Ej: Oficina 3B">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notas">Notas</label>
+        <textarea id="notas" name="notas" rows="3"><%= monitor.notas || '' %></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/monitores" class="btn btn-ghost">Cancelar</a>
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../../partials/footer') %>

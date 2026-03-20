@@ -1,0 +1,63 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>&#128187; <%= computadora.codigo_activo %></h1>
+    <p class="subtitle"><a href="/computadoras">&#8592; Volver a Computadoras</a></p>
+  </div>
+  <div class="btn-group">
+    <a href="/computadoras/<%= computadora.id %>/editar" class="btn btn-secondary">Editar</a>
+    <form method="POST" action="/computadoras/<%= computadora.id %>?_method=DELETE" class="inline-form" onsubmit="return confirm('¿Eliminar esta computadora?')">
+      <button type="submit" class="btn btn-danger">Eliminar</button>
+    </form>
+  </div>
+</div>
+
+<% if (req.query && req.query.success) { %>
+  <div class="alert alert-success"><%= req.query.success %></div>
+<% } %>
+
+<div class="detail-grid">
+  <div class="detail-card">
+    <h3>Identificación</h3>
+    <dl class="detail-list">
+      <dt>Código de Activo</dt><dd><strong><%= computadora.codigo_activo %></strong></dd>
+      <dt>Número de Serie</dt><dd><%= computadora.numero_serie || '-' %></dd>
+      <dt>Estado</dt><dd><span class="estado-badge estado-<%= computadora.estado %>"><%= computadora.estado.replace('_', ' ') %></span></dd>
+      <dt>Fecha de Adquisición</dt><dd><%= computadora.fecha_adquisicion || '-' %></dd>
+    </dl>
+  </div>
+
+  <div class="detail-card">
+    <h3>Especificaciones</h3>
+    <dl class="detail-list">
+      <dt>Marca</dt><dd><%= computadora.marca %></dd>
+      <dt>Modelo</dt><dd><%= computadora.modelo %></dd>
+      <dt>Procesador</dt><dd><%= computadora.procesador || '-' %></dd>
+      <dt>RAM</dt><dd><%= computadora.ram || '-' %></dd>
+      <dt>Disco / SSD</dt><dd><%= computadora.disco_duro || '-' %></dd>
+      <dt>Sistema Operativo</dt><dd><%= computadora.sistema_operativo || '-' %></dd>
+    </dl>
+  </div>
+
+  <div class="detail-card">
+    <h3>Asignación</h3>
+    <dl class="detail-list">
+      <dt>Asignado a</dt><dd><%= computadora.asignado_a || '-' %></dd>
+      <dt>Ubicación</dt><dd><%= computadora.ubicacion || '-' %></dd>
+    </dl>
+  </div>
+
+  <% if (computadora.notas) { %>
+  <div class="detail-card detail-full">
+    <h3>Notas</h3>
+    <p><%= computadora.notas %></p>
+  </div>
+  <% } %>
+</div>
+
+<div class="record-meta">
+  <small>Registrado: <%= computadora.created_at %> &nbsp;|&nbsp; Actualizado: <%= computadora.updated_at %></small>
+</div>
+
+<%- include('../../partials/footer') %>

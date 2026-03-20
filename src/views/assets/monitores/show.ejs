@@ -1,0 +1,62 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>&#128444; <%= monitor.codigo_activo %></h1>
+    <p class="subtitle"><a href="/monitores">&#8592; Volver a Monitores</a></p>
+  </div>
+  <div class="btn-group">
+    <a href="/monitores/<%= monitor.id %>/editar" class="btn btn-secondary">Editar</a>
+    <form method="POST" action="/monitores/<%= monitor.id %>?_method=DELETE" class="inline-form" onsubmit="return confirm('¿Eliminar este monitor?')">
+      <button type="submit" class="btn btn-danger">Eliminar</button>
+    </form>
+  </div>
+</div>
+
+<% if (req.query && req.query.success) { %>
+  <div class="alert alert-success"><%= req.query.success %></div>
+<% } %>
+
+<div class="detail-grid">
+  <div class="detail-card">
+    <h3>Identificación</h3>
+    <dl class="detail-list">
+      <dt>Código de Activo</dt><dd><strong><%= monitor.codigo_activo %></strong></dd>
+      <dt>Número de Serie</dt><dd><%= monitor.numero_serie || '-' %></dd>
+      <dt>Estado</dt><dd><span class="estado-badge estado-<%= monitor.estado %>"><%= monitor.estado.replace('_', ' ') %></span></dd>
+      <dt>Fecha de Adquisición</dt><dd><%= monitor.fecha_adquisicion || '-' %></dd>
+    </dl>
+  </div>
+
+  <div class="detail-card">
+    <h3>Especificaciones</h3>
+    <dl class="detail-list">
+      <dt>Marca</dt><dd><%= monitor.marca %></dd>
+      <dt>Modelo</dt><dd><%= monitor.modelo %></dd>
+      <dt>Tamaño de Pantalla</dt><dd><%= monitor.tamano_pantalla || '-' %></dd>
+      <dt>Resolución</dt><dd><%= monitor.resolucion || '-' %></dd>
+      <dt>Tipo de Panel</dt><dd><%= monitor.tipo_panel || '-' %></dd>
+    </dl>
+  </div>
+
+  <div class="detail-card">
+    <h3>Asignación</h3>
+    <dl class="detail-list">
+      <dt>Asignado a</dt><dd><%= monitor.asignado_a || '-' %></dd>
+      <dt>Ubicación</dt><dd><%= monitor.ubicacion || '-' %></dd>
+    </dl>
+  </div>
+
+  <% if (monitor.notas) { %>
+  <div class="detail-card detail-full">
+    <h3>Notas</h3>
+    <p><%= monitor.notas %></p>
+  </div>
+  <% } %>
+</div>
+
+<div class="record-meta">
+  <small>Registrado: <%= monitor.created_at %> &nbsp;|&nbsp; Actualizado: <%= monitor.updated_at %></small>
+</div>
+
+<%- include('../../partials/footer') %>

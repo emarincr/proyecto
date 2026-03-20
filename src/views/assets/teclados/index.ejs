@@ -1,0 +1,67 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>&#9000; Teclados y Mouse</h1>
+    <p class="subtitle">Gestión de kits de teclado y mouse</p>
+  </div>
+  <a href="/teclados/nuevo" class="btn btn-primary">+ Nuevo Registro</a>
+</div>
+
+<% if (req.query && req.query.success) { %>
+  <div class="alert alert-success"><%= req.query.success %></div>
+<% } %>
+
+<div class="search-bar">
+  <form method="GET" action="/teclados">
+    <input type="text" name="q" placeholder="Buscar por código, marca, modelo, asignado, ubicación..." value="<%= searchQuery %>" class="search-input">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+    <% if (searchQuery) { %><a href="/teclados" class="btn btn-ghost">Limpiar</a><% } %>
+  </form>
+</div>
+
+<% if (teclados.length === 0) { %>
+  <div class="empty-state">
+    <p>No se encontraron registros<% if (searchQuery) { %> para "<%= searchQuery %>"<% } %>.</p>
+    <a href="/teclados/nuevo" class="btn btn-primary">Agregar primer registro</a>
+  </div>
+<% } else { %>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Tipo</th>
+          <th>Marca / Modelo</th>
+          <th>Conectividad</th>
+          <th>Estado</th>
+          <th>Asignado a</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% teclados.forEach(t => { %>
+        <tr>
+          <td><strong><%= t.codigo_activo %></strong></td>
+          <td><span class="badge-tipo"><%= t.tipo.charAt(0).toUpperCase() + t.tipo.slice(1) %></span></td>
+          <td><%= t.marca %> <%= t.modelo %></td>
+          <td><%= t.conectividad || '-' %></td>
+          <td><span class="estado-badge estado-<%= t.estado %>"><%= t.estado.replace('_', ' ') %></span></td>
+          <td><%= t.asignado_a || '-' %></td>
+          <td><%= t.ubicacion || '-' %></td>
+          <td class="actions">
+            <a href="/teclados/<%= t.id %>" class="btn btn-ghost btn-xs">Ver</a>
+            <a href="/teclados/<%= t.id %>/editar" class="btn btn-secondary btn-xs">Editar</a>
+            <form method="POST" action="/teclados/<%= t.id %>?_method=DELETE" class="inline-form" onsubmit="return confirm('¿Eliminar este registro?')">
+              <button type="submit" class="btn btn-danger btn-xs">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../../partials/footer') %>
