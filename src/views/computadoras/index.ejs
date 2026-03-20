@@ -1,0 +1,110 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>&#128187; Computadoras</h1>
+  <a href="/computadoras/nueva" class="btn btn-primary">+ Nueva Computadora</a>
+</div>
+
+<% if (query && query.success) { %>
+  <% const msgs = { created: 'Computadora registrada correctamente.', updated: 'Computadora actualizada correctamente.', deleted: 'Computadora eliminada correctamente.' }; %>
+  <div class="alert alert-success" data-auto-dismiss>&#10003; <%= msgs[query.success] || 'Operacion exitosa.' %></div>
+<% } %>
+
+<!-- Filters -->
+<div class="filters-bar">
+  <form class="filters-form" method="GET" action="/computadoras">
+    <div class="filter-group">
+      <label>Buscar</label>
+      <input type="text" name="search" value="<%= filters.search %>" placeholder="Serie, marca, modelo, usuario..." style="min-width:220px;">
+    </div>
+    <div class="filter-group">
+      <label>Estado</label>
+      <select name="estado">
+        <option value="">Todos</option>
+        <% estados.forEach(e => { %><option value="<%= e %>" <%= filters.estado === e ? 'selected' : '' %>><%= e %></option><% }) %>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Tipo</label>
+      <select name="tipo">
+        <option value="">Todos</option>
+        <% tipos.forEach(t => { %><option value="<%= t %>" <%= filters.tipo === t ? 'selected' : '' %>><%= t %></option><% }) %>
+      </select>
+    </div>
+    <div class="filter-group" style="justify-content:flex-end;">
+      <label>&nbsp;</label>
+      <div style="display:flex;gap:.5rem;">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="/computadoras" class="btn btn-secondary">Limpiar</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-header">
+    <h2>Registros (<%= computadoras.length %>)</h2>
+  </div>
+  <% if (computadoras.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-state-icon">&#128187;</div>
+      <h3>No hay computadoras registradas</h3>
+      <p>Agregue la primera computadora usando el boton "Nueva Computadora".</p>
+    </div>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>N. Serie</th>
+            <th>Marca / Modelo</th>
+            <th>Tipo</th>
+            <th>Procesador</th>
+            <th>RAM</th>
+            <th>Almacenamiento</th>
+            <th>Estado</th>
+            <th>Asignado a</th>
+            <th>Ubicacion</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% computadoras.forEach((c, i) => { %>
+            <tr>
+              <td style="color:var(--gray-400);"><%= i + 1 %></td>
+              <td><code style="font-size:.8rem;"><%= c.numero_serie %></code></td>
+              <td><strong><%= c.marca %></strong> <%= c.modelo %></td>
+              <td><%= c.tipo %></td>
+              <td><%= c.procesador || '-' %></td>
+              <td><%= c.ram_gb ? c.ram_gb + ' GB' : '-' %></td>
+              <td><%= c.almacenamiento_gb ? c.almacenamiento_gb + ' GB ' + (c.tipo_almacenamiento || '') : '-' %></td>
+              <td>
+                <%
+                  const badgeMap = { 'Activo': 'activo', 'En Reparación': 'reparacion', 'Dado de Baja': 'baja', 'En Bodega': 'bodega' };
+                  const badgeClass = badgeMap[c.estado] || 'activo';
+                %>
+                <span class="badge badge-<%= badgeClass %>"><%= c.estado %></span>
+              </td>
+              <td><%= c.asignado_a || '-' %></td>
+              <td><%= c.ubicacion || '-' %></td>
+              <td>
+                <div class="td-actions">
+                  <a href="/computadoras/<%= c.id %>" class="btn btn-secondary btn-sm">Ver</a>
+                  <a href="/computadoras/<%= c.id %>/editar" class="btn btn-primary btn-sm">Editar</a>
+                  <form method="POST" action="/computadoras/<%= c.id %>" class="form-delete" data-nombre="la computadora <%= c.marca %> <%= c.modelo %>">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

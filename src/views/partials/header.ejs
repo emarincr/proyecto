@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Inventario TI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">&#128187;</span>
+      <span class="nav-title">Inventario TI</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="<%= activePage === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
+      <li><a href="/computadoras" class="<%= activePage === 'computadoras' ? 'active' : '' %>">Computadoras</a></li>
+      <li><a href="/monitores" class="<%= activePage === 'monitores' ? 'active' : '' %>">Monitores</a></li>
+      <li><a href="/kits" class="<%= activePage === 'kits' ? 'active' : '' %>">Kits Teclado/Mouse</a></li>
+      <li><a href="/proyectores" class="<%= activePage === 'proyectores' ? 'active' : '' %>">Proyectores</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+  <main class="main-content">

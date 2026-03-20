@@ -1,0 +1,151 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <span style="color:var(--gray-500); font-size:.9rem;">Resumen general de activos tecnologicos</span>
+</div>
+
+<!-- Summary stats -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon blue">&#128187;</div>
+    <div class="stat-info">
+      <div class="stat-label">Computadoras</div>
+      <div class="stat-value"><%= stats.computadoras.total %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">&#128444;</div>
+    <div class="stat-info">
+      <div class="stat-label">Monitores</div>
+      <div class="stat-value"><%= stats.monitores.total %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber">&#9000;</div>
+    <div class="stat-info">
+      <div class="stat-label">Kits Teclado/Mouse</div>
+      <div class="stat-value"><%= stats.kits.total %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon cyan">&#128250;</div>
+    <div class="stat-info">
+      <div class="stat-label">Proyectores</div>
+      <div class="stat-value"><%= stats.proyectores.total %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon purple">&#128230;</div>
+    <div class="stat-info">
+      <div class="stat-label">Total Activos</div>
+      <div class="stat-value"><%= totalGeneral %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">&#9989;</div>
+    <div class="stat-info">
+      <div class="stat-label">En Servicio</div>
+      <div class="stat-value"><%= totalActivos %></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber">&#128295;</div>
+    <div class="stat-info">
+      <div class="stat-label">En Reparacion</div>
+      <div class="stat-value"><%= totalEnReparacion %></div>
+    </div>
+  </div>
+</div>
+
+<!-- Per-category breakdown -->
+<h2 style="font-size:1.1rem; font-weight:700; color:var(--gray-700); margin-bottom:1rem;">Desglose por Categoria</h2>
+<div class="asset-stats-grid">
+
+  <!-- Computadoras -->
+  <div class="asset-stat-card">
+    <div class="asset-stat-header blue">
+      <span style="font-size:1.3rem;">&#128187;</span>
+      <h3>Computadoras</h3>
+      <span class="total"><%= stats.computadoras.total %></span>
+    </div>
+    <div class="asset-stat-body">
+      <% if (stats.computadoras.porEstado.length > 0) { %>
+        <ul class="estado-list">
+          <% stats.computadoras.porEstado.forEach(e => { %>
+            <li><span><%= e.estado %></span><span class="estado-count"><%= e.total %></span></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p style="color:var(--gray-400); font-size:.85rem; text-align:center; padding:.5rem 0;">Sin registros aun</p>
+      <% } %>
+      <a href="/computadoras" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;">Ver Computadoras</a>
+    </div>
+  </div>
+
+  <!-- Monitores -->
+  <div class="asset-stat-card">
+    <div class="asset-stat-header green">
+      <span style="font-size:1.3rem;">&#128444;</span>
+      <h3>Monitores</h3>
+      <span class="total"><%= stats.monitores.total %></span>
+    </div>
+    <div class="asset-stat-body">
+      <% if (stats.monitores.porEstado.length > 0) { %>
+        <ul class="estado-list">
+          <% stats.monitores.porEstado.forEach(e => { %>
+            <li><span><%= e.estado %></span><span class="estado-count"><%= e.total %></span></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p style="color:var(--gray-400); font-size:.85rem; text-align:center; padding:.5rem 0;">Sin registros aun</p>
+      <% } %>
+      <a href="/monitores" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;">Ver Monitores</a>
+    </div>
+  </div>
+
+  <!-- Kits -->
+  <div class="asset-stat-card">
+    <div class="asset-stat-header amber">
+      <span style="font-size:1.3rem;">&#9000;</span>
+      <h3>Kits Teclado/Mouse</h3>
+      <span class="total"><%= stats.kits.total %></span>
+    </div>
+    <div class="asset-stat-body">
+      <% if (stats.kits.porEstado.length > 0) { %>
+        <ul class="estado-list">
+          <% stats.kits.porEstado.forEach(e => { %>
+            <li><span><%= e.estado %></span><span class="estado-count"><%= e.total %></span></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p style="color:var(--gray-400); font-size:.85rem; text-align:center; padding:.5rem 0;">Sin registros aun</p>
+      <% } %>
+      <a href="/kits" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;">Ver Kits</a>
+    </div>
+  </div>
+
+  <!-- Proyectores -->
+  <div class="asset-stat-card">
+    <div class="asset-stat-header purple">
+      <span style="font-size:1.3rem;">&#128250;</span>
+      <h3>Proyectores</h3>
+      <span class="total"><%= stats.proyectores.total %></span>
+    </div>
+    <div class="asset-stat-body">
+      <% if (stats.proyectores.porEstado.length > 0) { %>
+        <ul class="estado-list">
+          <% stats.proyectores.porEstado.forEach(e => { %>
+            <li><span><%= e.estado %></span><span class="estado-count"><%= e.total %></span></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p style="color:var(--gray-400); font-size:.85rem; text-align:center; padding:.5rem 0;">Sin registros aun</p>
+      <% } %>
+      <a href="/proyectores" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;">Ver Proyectores</a>
+    </div>
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>
