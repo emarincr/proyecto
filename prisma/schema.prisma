@@ -1,0 +1,85 @@
+// Sistema de Control de Inventario de Activos Tecnológicos
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Enums
+// Estado general de los activos
+// Asignado: en uso, Disponible: en almacén, En mantenimiento, Dado de baja
+
+model Computadora {
+  id              Int      @id @default(autoincrement())
+  codigo          String   @unique
+  marca           String
+  modelo          String
+  numeroSerie     String   @unique
+  procesador      String
+  ramGB           Int
+  almacenamientoGB Int
+  sistemaOperativo String
+  estado          String   @default("Disponible") // Disponible | Asignado | En mantenimiento | Dado de baja
+  ubicacion       String?
+  responsable     String?
+  fechaAdquisicion DateTime
+  observaciones   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Monitor {
+  id              Int      @id @default(autoincrement())
+  codigo          String   @unique
+  marca           String
+  modelo          String
+  numeroSerie     String   @unique
+  pulgadas        Float
+  resolucion      String
+  tipoPanel       String?
+  estado          String   @default("Disponible")
+  ubicacion       String?
+  responsable     String?
+  fechaAdquisicion DateTime
+  observaciones   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model KitTecladoMouse {
+  id              Int      @id @default(autoincrement())
+  codigo          String   @unique
+  marcaTeclado    String
+  modeloTeclado   String
+  marcaMouse      String
+  modeloMouse     String
+  tipoConexion    String   // USB | Inalámbrico
+  estado          String   @default("Disponible")
+  ubicacion       String?
+  responsable     String?
+  fechaAdquisicion DateTime
+  observaciones   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Proyector {
+  id              Int      @id @default(autoincrement())
+  codigo          String   @unique
+  marca           String
+  modelo          String
+  numeroSerie     String   @unique
+  resolucion      String
+  lumenes         Int
+  tecnologia      String?  // LCD | DLP | LED
+  estado          String   @default("Disponible")
+  ubicacion       String?
+  responsable     String?
+  fechaAdquisicion DateTime
+  observaciones   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
