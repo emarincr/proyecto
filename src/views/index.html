@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Control de Inventario - Activos Tecnológicos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>📦 Inventario Tech</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard" onclick="navigate('dashboard')">
+          <span>📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-section="computadoras" onclick="navigate('computadoras')">
+          <span>💻</span> Computadoras
+        </a>
+        <a href="#" class="nav-item" data-section="monitores" onclick="navigate('monitores')">
+          <span>🖥️</span> Monitores
+        </a>
+        <a href="#" class="nav-item" data-section="kits" onclick="navigate('kits')">
+          <span>⌨️</span> Kits Teclado & Mouse
+        </a>
+        <a href="#" class="nav-item" data-section="proyectores" onclick="navigate('proyectores')">
+          <span>📽️</span> Proyectores
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1 id="topbar-title">Dashboard</h1>
+          <p id="topbar-subtitle">Resumen del inventario</p>
+        </div>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="section-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💻</div>
+            <div class="stat-info">
+              <h3 id="stat-computadoras">0</h3>
+              <p>Computadoras</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🖥️</div>
+            <div class="stat-info">
+              <h3 id="stat-monitores">0</h3>
+              <p>Monitores</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⌨️</div>
+            <div class="stat-info">
+              <h3 id="stat-kits">0</h3>
+              <p>Kits Teclado/Mouse</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📽️</div>
+            <div class="stat-info">
+              <h3 id="stat-proyectores">0</h3>
+              <p>Proyectores</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Computadoras Section -->
+      <section id="section-computadoras" class="section">
+        <div class="section-header">
+          <button class="btn btn-primary" onclick="openModal('computadoras')">+ Nuevo</button>
+        </div>
+        <div class="table-container">
+          <table id="table-computadoras">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>No. Serie</th>
+                <th>Procesador</th>
+                <th>RAM (GB)</th>
+                <th>Almacenamiento (GB)</th>
+                <th>S.O.</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+                <th>Responsable</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-computadoras"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Monitores Section -->
+      <section id="section-monitores" class="section">
+        <div class="section-header">
+          <button class="btn btn-primary" onclick="openModal('monitores')">+ Nuevo</button>
+        </div>
+        <div class="table-container">
+          <table id="table-monitores">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>No. Serie</th>
+                <th>Pulgadas</th>
+                <th>Resolución</th>
+                <th>Tipo Panel</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+                <th>Responsable</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-monitores"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Kits Section -->
+      <section id="section-kits" class="section">
+        <div class="section-header">
+          <button class="btn btn-primary" onclick="openModal('kits')">+ Nuevo</button>
+        </div>
+        <div class="table-container">
+          <table id="table-kits">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Marca Teclado</th>
+                <th>Modelo Teclado</th>
+                <th>Marca Mouse</th>
+                <th>Modelo Mouse</th>
+                <th>Tipo Conexión</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+                <th>Responsable</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kits"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Proyectores Section -->
+      <section id="section-proyectores" class="section">
+        <div class="section-header">
+          <button class="btn btn-primary" onclick="openModal('proyectores')">+ Nuevo</button>
+        </div>
+        <div class="table-container">
+          <table id="table-proyectores">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>No. Serie</th>
+                <th>Resolución</th>
+                <th>Lúmenes</th>
+                <th>Tecnología</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+                <th>Responsable</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-proyectores"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Nuevo Registro</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="asset-form" onsubmit="handleSubmit(event)">
+        <div id="form-fields" class="form-grid"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Initialize dashboard on load
+    window.addEventListener('DOMContentLoaded', () => {
+      navigate('dashboard');
+    });
+  </script>
+</body>
+</html>

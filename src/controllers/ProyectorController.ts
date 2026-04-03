@@ -13,7 +13,7 @@ export class ProyectorController {
 
   static async getById(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const proyector = await ProyectorModel.getById(id);
       if (!proyector) {
         res.status(404).json({ success: false, message: "Proyector no encontrado" });
@@ -66,7 +66,7 @@ export class ProyectorController {
 
   static async update(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const existing = await ProyectorModel.getById(id);
       if (!existing) {
         res.status(404).json({ success: false, message: "Proyector no encontrado" });
@@ -102,7 +102,7 @@ export class ProyectorController {
 
   static async delete(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const existing = await ProyectorModel.getById(id);
       if (!existing) {
         res.status(404).json({ success: false, message: "Proyector no encontrado" });

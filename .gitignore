@@ -1,5 +1,18 @@
 node_modules
+dist
 # Keep environment variables out of version control
 .env
 
 /src/generated/prisma
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

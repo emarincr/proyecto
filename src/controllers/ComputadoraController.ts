@@ -15,7 +15,7 @@ export class ComputadoraController {
   // GET /api/computadoras/:id
   static async getById(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const computadora = await ComputadoraModel.getById(id);
       if (!computadora) {
         res.status(404).json({ success: false, message: "Computadora no encontrada" });
@@ -72,7 +72,7 @@ export class ComputadoraController {
   // PUT /api/computadoras/:id
   static async update(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const existing = await ComputadoraModel.getById(id);
       if (!existing) {
         res.status(404).json({ success: false, message: "Computadora no encontrada" });
@@ -110,7 +110,7 @@ export class ComputadoraController {
   // DELETE /api/computadoras/:id
   static async delete(req: Request, res: Response): Promise<void> {
     try {
-      const id = parseInt(req.params["id"] ?? "0");
+      const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id ?? "0");
       const existing = await ComputadoraModel.getById(id);
       if (!existing) {
         res.status(404).json({ success: false, message: "Computadora no encontrada" });
