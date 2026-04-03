@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Computadoras - Sistema de Inventario</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖥️ Sistema de Control de Inventario</h1>
+            <p class="subtitle">Gestión de Computadoras</p>
+        </header>
+
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="/" class="nav-link">Dashboard</a>
+                <a href="/computadoras" class="nav-link active">Computadoras</a>
+                <a href="/monitores" class="nav-link">Monitores</a>
+                <a href="/kits" class="nav-link">Kits Teclado/Mouse</a>
+                <a href="/proyectores" class="nav-link">Proyectores</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>💻 Listado de Computadoras</h2>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar...">
+                        <button class="btn btn-primary" onclick="openModal()">+ Nueva Computadora</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>N° Serie</th>
+                                <th>Procesador</th>
+                                <th>RAM</th>
+                                <th>Almacenamiento</th>
+                                <th>SO</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="10" class="loading">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sistema de Inventario de Activos Tecnológicos</p>
+        </footer>
+    </div>
+
+    <!-- Modal para crear/editar -->
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nueva Computadora</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="computadoraForm" class="form-grid">
+                    <input type="hidden" id="itemId">
+
+                    <div class="form-group">
+                        <label>Código *</label>
+                        <input type="text" id="codigo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Serie *</label>
+                        <input type="text" id="numeroSerie" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Marca *</label>
+                        <input type="text" id="marca" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Modelo *</label>
+                        <input type="text" id="modelo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Procesador *</label>
+                        <input type="text" id="procesador" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>RAM (GB) *</label>
+                        <input type="number" id="ramGB" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Almacenamiento (GB) *</label>
+                        <input type="number" id="almacenamientoGB" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sistema Operativo *</label>
+                        <input type="text" id="sistemaOperativo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estado">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Asignado">Asignado</option>
+                            <option value="En mantenimiento">En mantenimiento</option>
+                            <option value="Dado de baja">Dado de baja</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de Adquisición *</label>
+                        <input type="date" id="fechaAdquisicion" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ubicación</label>
+                        <input type="text" id="ubicacion">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Responsable</label>
+                        <input type="text" id="responsable">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Observaciones</label>
+                        <textarea id="observaciones" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveComputadora()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        let computadoras = [];
+        let editingId = null;
+
+        // Cargar computadoras al iniciar
+        async function loadComputadoras() {
+            try {
+                const response = await fetch('/api/computadoras');
+                const result = await response.json();
+                computadoras = result.data || [];
+                renderTable();
+            } catch (error) {
+                showToast('Error al cargar computadoras', 'error');
+                console.error(error);
+            }
+        }
+
+        // Renderizar tabla
+        function renderTable(filter = '') {
+            const tbody = document.getElementById('tableBody');
+            const filtered = computadoras.filter(item => {
+                const searchStr = filter.toLowerCase();
+                return item.codigo.toLowerCase().includes(searchStr) ||
+                       item.marca.toLowerCase().includes(searchStr) ||
+                       item.modelo.toLowerCase().includes(searchStr) ||
+                       item.numeroSerie.toLowerCase().includes(searchStr);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" class="empty-state">No hay computadoras registradas</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td>${item.codigo}</td>
+                    <td>${item.marca}</td>
+                    <td>${item.modelo}</td>
+                    <td>${item.numeroSerie}</td>
+                    <td>${item.procesador}</td>
+                    <td>${item.ramGB} GB</td>
+                    <td>${item.almacenamientoGB} GB</td>
+                    <td>${item.sistemaOperativo}</td>
+                    <td><span class="badge ${getBadgeClass(item.estado)}">${item.estado}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editComputadora(${item.id})">Editar</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteComputadora(${item.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getBadgeClass(estado) {
+            const map = {
+                'Disponible': 'badge-success',
+                'Asignado': 'badge-warning',
+                'En mantenimiento': 'badge-info',
+                'Dado de baja': 'badge-danger'
+            };
+            return map[estado] || 'badge-secondary';
+        }
+
+        // Abrir modal
+        function openModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Nueva Computadora';
+            document.getElementById('computadoraForm').reset();
+            document.getElementById('itemId').value = '';
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            editingId = null;
+        }
+
+        // Editar computadora
+        function editComputadora(id) {
+            const item = computadoras.find(c => c.id === id);
+            if (!item) return;
+
+            editingId = id;
+            document.getElementById('modalTitle').textContent = 'Editar Computadora';
+            document.getElementById('itemId').value = id;
+            document.getElementById('codigo').value = item.codigo;
+            document.getElementById('marca').value = item.marca;
+            document.getElementById('modelo').value = item.modelo;
+            document.getElementById('numeroSerie').value = item.numeroSerie;
+            document.getElementById('procesador').value = item.procesador;
+            document.getElementById('ramGB').value = item.ramGB;
+            document.getElementById('almacenamientoGB').value = item.almacenamientoGB;
+            document.getElementById('sistemaOperativo').value = item.sistemaOperativo;
+            document.getElementById('estado').value = item.estado;
+            document.getElementById('fechaAdquisicion').value = item.fechaAdquisicion.split('T')[0];
+            document.getElementById('ubicacion').value = item.ubicacion || '';
+            document.getElementById('responsable').value = item.responsable || '';
+            document.getElementById('observaciones').value = item.observaciones || '';
+
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        // Guardar computadora
+        async function saveComputadora() {
+            const data = {
+                codigo: document.getElementById('codigo').value,
+                marca: document.getElementById('marca').value,
+                modelo: document.getElementById('modelo').value,
+                numeroSerie: document.getElementById('numeroSerie').value,
+                procesador: document.getElementById('procesador').value,
+                ramGB: parseInt(document.getElementById('ramGB').value),
+                almacenamientoGB: parseInt(document.getElementById('almacenamientoGB').value),
+                sistemaOperativo: document.getElementById('sistemaOperativo').value,
+                estado: document.getElementById('estado').value,
+                fechaAdquisicion: document.getElementById('fechaAdquisicion').value,
+                ubicacion: document.getElementById('ubicacion').value || undefined,
+                responsable: document.getElementById('responsable').value || undefined,
+                observaciones: document.getElementById('observaciones').value || undefined
+            };
+
+            try {
+                const url = editingId
+                    ? `/api/computadoras/${editingId}`
+                    : '/api/computadoras';
+                const method = editingId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast(result.message, 'success');
+                    closeModal();
+                    await loadComputadoras();
+                } else {
+                    showToast(result.message || 'Error al guardar', 'error');
+                }
+            } catch (error) {
+                showToast('Error de conexión', 'error');
+                console.error(error);
+            }
+        }
+
+        // Eliminar computadora
+        async function deleteComputadora(id) {
+            if (!confirm('¿Está seguro de eliminar esta computadora?')) return;
+
+            try {
+                const response = await fetch(`/api/computadoras/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast(result.message, 'success');
+                    await loadComputadoras();
+                } else {
+                    showToast(result.message || 'Error al eliminar', 'error');
+                }
+            } catch (error) {
+                showToast('Error de conexión', 'error');
+                console.error(error);
+            }
+        }
+
+        // Mostrar toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderTable(e.target.value);
+        });
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', loadComputadoras);
+    </script>
+</body>
+</html>

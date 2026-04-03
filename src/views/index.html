@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - Activos Tecnológicos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖥️ Sistema de Control de Inventario</h1>
+            <p class="subtitle">Gestión de Activos Tecnológicos</p>
+        </header>
+
+        <nav class="navigation">
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Dashboard</a>
+                <a href="/computadoras" class="nav-link">Computadoras</a>
+                <a href="/monitores" class="nav-link">Monitores</a>
+                <a href="/kits" class="nav-link">Kits Teclado/Mouse</a>
+                <a href="/proyectores" class="nav-link">Proyectores</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section class="dashboard">
+                <h2>Panel de Control</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <h3>Computadoras</h3>
+                        <p class="stat-number" id="totalComputadoras">0</p>
+                        <p class="stat-label">Total registradas</p>
+                        <a href="/computadoras" class="btn-primary">Ver listado</a>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🖥️</div>
+                        <h3>Monitores</h3>
+                        <p class="stat-number" id="totalMonitores">0</p>
+                        <p class="stat-label">Total registrados</p>
+                        <a href="/monitores" class="btn-primary">Ver listado</a>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⌨️</div>
+                        <h3>Kits Teclado/Mouse</h3>
+                        <p class="stat-number" id="totalKits">0</p>
+                        <p class="stat-label">Total registrados</p>
+                        <a href="/kits" class="btn-primary">Ver listado</a>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📽️</div>
+                        <h3>Proyectores</h3>
+                        <p class="stat-number" id="totalProyectores">0</p>
+                        <p class="stat-label">Total registrados</p>
+                        <a href="/proyectores" class="btn-primary">Ver listado</a>
+                    </div>
+                </div>
+
+                <div class="dashboard-info">
+                    <div class="info-card">
+                        <h3>📊 Resumen de Estados</h3>
+                        <div id="estadosResumen" class="estados-grid">
+                            <div class="estado-item">
+                                <span class="badge badge-success">Disponible</span>
+                                <span class="estado-count" id="countDisponible">0</span>
+                            </div>
+                            <div class="estado-item">
+                                <span class="badge badge-warning">Asignado</span>
+                                <span class="estado-count" id="countAsignado">0</span>
+                            </div>
+                            <div class="estado-item">
+                                <span class="badge badge-info">En mantenimiento</span>
+                                <span class="estado-count" id="countMantenimiento">0</span>
+                            </div>
+                            <div class="estado-item">
+                                <span class="badge badge-danger">Dado de baja</span>
+                                <span class="estado-count" id="countBaja">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>ℹ️ Acerca del Sistema</h3>
+                        <p>Sistema profesional para el control y gestión de inventario de activos tecnológicos.</p>
+                        <ul class="features-list">
+                            <li>✅ CRUD completo para todos los activos</li>
+                            <li>✅ Control de estados (Disponible, Asignado, Mantenimiento, Baja)</li>
+                            <li>✅ Seguimiento de responsables y ubicaciones</li>
+                            <li>✅ Registro de fechas de adquisición</li>
+                            <li>✅ Campo de observaciones para cada activo</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sistema de Inventario de Activos Tecnológicos | Desarrollado con Node.js + Express + TypeScript + Prisma</p>
+        </footer>
+    </div>
+
+    <script>
+        // Cargar estadísticas al cargar la página
+        async function loadDashboardStats() {
+            try {
+                const [computadoras, monitores, kits, proyectores] = await Promise.all([
+                    fetch('/api/computadoras').then(r => r.json()),
+                    fetch('/api/monitores').then(r => r.json()),
+                    fetch('/api/kits-teclado-mouse').then(r => r.json()),
+                    fetch('/api/proyectores').then(r => r.json())
+                ]);
+
+                document.getElementById('totalComputadoras').textContent = computadoras.total || 0;
+                document.getElementById('totalMonitores').textContent = monitores.total || 0;
+                document.getElementById('totalKits').textContent = kits.total || 0;
+                document.getElementById('totalProyectores').textContent = proyectores.total || 0;
+
+                // Calcular resumen de estados
+                const allItems = [
+                    ...(computadoras.data || []),
+                    ...(monitores.data || []),
+                    ...(kits.data || []),
+                    ...(proyectores.data || [])
+                ];
+
+                const estados = {
+                    'Disponible': 0,
+                    'Asignado': 0,
+                    'En mantenimiento': 0,
+                    'Dado de baja': 0
+                };
+
+                allItems.forEach(item => {
+                    if (estados.hasOwnProperty(item.estado)) {
+                        estados[item.estado]++;
+                    }
+                });
+
+                document.getElementById('countDisponible').textContent = estados['Disponible'];
+                document.getElementById('countAsignado').textContent = estados['Asignado'];
+                document.getElementById('countMantenimiento').textContent = estados['En mantenimiento'];
+                document.getElementById('countBaja').textContent = estados['Dado de baja'];
+
+            } catch (error) {
+                console.error('Error cargando estadísticas:', error);
+            }
+        }
+
+        // Cargar estadísticas al cargar la página
+        window.addEventListener('DOMContentLoaded', loadDashboardStats);
+    </script>
+</body>
+</html>
